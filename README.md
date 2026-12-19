@@ -12,5 +12,6 @@ One page of install links, one per app. Each link opens Claude's Add custom conn
 | PERAPERA | `https://perapera-5aao3hp7va-uc.a.run.app/mcp` |
 | Katakana | `https://katakana-5aao3hp7va-uc.a.run.app/mcp` |
 | Kanji | `https://kanji-5aao3hp7va-uc.a.run.app/mcp` |
+| Jukugo | `https://jukugo-5aao3hp7va-uc.a.run.app/mcp` |
 
 The link format is `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=NAME&connectorUrl=ENCODED_URL`, with the address percent-encoded. To add an app, copy a line in `index.html` and change the name, the encoded address and the description.
