@@ -8,6 +8,7 @@ One page of install links, one per app. Each link opens Claude's Add custom conn
 | Vocabulary | `https://vocabulary-5aao3hp7va-uc.a.run.app/mcp` |
 | Flags | `https://flags-5aao3hp7va-uc.a.run.app/mcp` |
 | Sauces | `https://sauces-5aao3hp7va-uc.a.run.app/mcp` |
+| Bee | `https://bee-5aao3hp7va-uc.a.run.app/mcp` |
 | Kanji Stroke Order | `https://kanji-stroke-order-5aao3hp7va-uc.a.run.app/mcp` |
 
 The link format is `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=NAME&connectorUrl=ENCODED_URL`, with the address percent-encoded. To add an app, copy a line in `index.html` and change the name, the encoded address and the description.
