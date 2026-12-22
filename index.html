@@ -21,23 +21,34 @@
   li { display: flex; align-items: center; gap: 1rem; }
   li div { flex: 1; min-width: 0; }
   .icon { width: 64px; height: 64px; flex: none; }
+  li[hidden] { display: none; }
+  #find { margin: 1rem 0; }
+  #find input { box-sizing: border-box; width: 100%; font: inherit; padding: .5rem .8rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+  #areas { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+  #areas button { font: inherit; font-size: .9rem; padding: .2rem .8rem; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; color: #1e3a5f; cursor: pointer; }
+  #areas button[aria-pressed="true"] { background: #1e3a5f; border-color: #1e3a5f; color: #fff; }
 </style>
 </head>
 <body>
 <header><img class="logo" src="icons/apperceptive-monogram.svg" alt="" width="40" height="32"><h1>Apperceptive apps</h1></header>
 <p class="lead">Click an app. Claude opens its Add custom connector box with the name and address already filled in; check it and confirm.</p>
+<div id="find" hidden>
+<input type="search" id="search" placeholder="Search the apps" aria-label="Search the apps">
+<div id="areas" role="group" aria-label="Subject areas"></div>
+</div>
 <ul>
-  <li><img class="icon" src="icons/nihongoism.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Nihongoism&amp;connectorUrl=https%3A%2F%2Fkanji-stroke-order-proto-5aao3hp7va-uc.a.run.app%2Fmcp">Nihongoism</a><span>Kanji: draw them, see stroke order, explore how they relate, and get quizzed. Prototype.</span></div></li>
-  <li><img class="icon" src="icons/vocabulary.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Vocabulary&amp;connectorUrl=https%3A%2F%2Fvocabulary-5aao3hp7va-uc.a.run.app%2Fmcp">Vocabulary</a><span>Rare English words: look one up, see the words it connects to, and drill.</span></div></li>
-  <li><img class="icon" src="icons/flags.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Flags&amp;connectorUrl=https%3A%2F%2Fflags-5aao3hp7va-uc.a.run.app%2Fmcp">Flags</a><span>National flags: which country a flag belongs to, and which flags are alike.</span></div></li>
-  <li><img class="icon" src="icons/sauces.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Sauces&amp;connectorUrl=https%3A%2F%2Fsauces-5aao3hp7va-uc.a.run.app%2Fmcp">Sauces</a><span>Sauces, stocks, dressings and condiments, arranged in families.</span></div></li>
-  <li><img class="icon" src="icons/bee.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Bee&amp;connectorUrl=https%3A%2F%2Fbee-5aao3hp7va-uc.a.run.app%2Fmcp">Bee</a><span>Drills a daily letter puzzle's missed words: given a set of letters, produce the word.</span></div></li>
-  <li><img class="icon" src="icons/perapera.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=PERAPERA&amp;connectorUrl=https%3A%2F%2Fperapera-5aao3hp7va-uc.a.run.app%2Fmcp">PERAPERA</a><span>Japanese mimetic words: what each means, its voiced or unvoiced twin, and the other shapes its root takes.</span></div></li>
-  <li><img class="icon" src="icons/katakana.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Katakana&amp;connectorUrl=https%3A%2F%2Fkatakana-5aao3hp7va-uc.a.run.app%2Fmcp">Katakana</a><span>Katakana: the sound of each character, how it is written, and the ones easily mistaken for each other.</span></div></li>
-  <li><img class="icon" src="icons/kanji.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Kanji&amp;connectorUrl=https%3A%2F%2Fkanji-5aao3hp7va-uc.a.run.app%2Fmcp">Kanji</a><span>The 2,136 kanji taught in Japanese schools: meanings, readings, parts and sound families.</span></div></li>
-  <li><img class="icon" src="icons/jukugo.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Jukugo&amp;connectorUrl=https%3A%2F%2Fjukugo-5aao3hp7va-uc.a.run.app%2Fmcp">Jukugo</a><span>About 3,000 common Japanese words written with kanji: what each means, how it is read, and how each of its kanji is read in it.</span></div></li>
-  <li><img class="icon" src="icons/appercepticon.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Appercepticon&amp;connectorUrl=https%3A%2F%2Fappercepticon-5aao3hp7va-uc.a.run.app%2Fmcp">Appercepticon</a><span>Finds Apperceptive apps by subject: what each teaches, and the address to add it.</span></div></li>
+  <li data-areas="japanese writing-systems"><img class="icon" src="icons/nihongoism.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Nihongoism&amp;connectorUrl=https%3A%2F%2Fkanji-stroke-order-proto-5aao3hp7va-uc.a.run.app%2Fmcp">Nihongoism</a><span>Kanji: draw them, see stroke order, explore how they relate, and get quizzed. Prototype.</span></div></li>
+  <li data-areas="english words"><img class="icon" src="icons/vocabulary.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Vocabulary&amp;connectorUrl=https%3A%2F%2Fvocabulary-5aao3hp7va-uc.a.run.app%2Fmcp">Vocabulary</a><span>Rare English words: look one up, see the words it connects to, and drill.</span></div></li>
+  <li data-areas="geography"><img class="icon" src="icons/flags.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Flags&amp;connectorUrl=https%3A%2F%2Fflags-5aao3hp7va-uc.a.run.app%2Fmcp">Flags</a><span>National flags: which country a flag belongs to, and which flags are alike.</span></div></li>
+  <li data-areas="food-and-drink"><img class="icon" src="icons/sauces.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Sauces&amp;connectorUrl=https%3A%2F%2Fsauces-5aao3hp7va-uc.a.run.app%2Fmcp">Sauces</a><span>Sauces, stocks, dressings and condiments, arranged in families.</span></div></li>
+  <li data-areas="word-games words"><img class="icon" src="icons/bee.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Bee&amp;connectorUrl=https%3A%2F%2Fbee-5aao3hp7va-uc.a.run.app%2Fmcp">Bee</a><span>Drills a daily letter puzzle's missed words: given a set of letters, produce the word.</span></div></li>
+  <li data-areas="japanese words"><img class="icon" src="icons/perapera.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=PERAPERA&amp;connectorUrl=https%3A%2F%2Fperapera-5aao3hp7va-uc.a.run.app%2Fmcp">PERAPERA</a><span>Japanese mimetic words: what each means, its voiced or unvoiced twin, and the other shapes its root takes.</span></div></li>
+  <li data-areas="japanese writing-systems"><img class="icon" src="icons/katakana.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Katakana&amp;connectorUrl=https%3A%2F%2Fkatakana-5aao3hp7va-uc.a.run.app%2Fmcp">Katakana</a><span>Katakana: the sound of each character, how it is written, and the ones easily mistaken for each other.</span></div></li>
+  <li data-areas="japanese writing-systems"><img class="icon" src="icons/kanji.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Kanji&amp;connectorUrl=https%3A%2F%2Fkanji-5aao3hp7va-uc.a.run.app%2Fmcp">Kanji</a><span>The 2,136 kanji taught in Japanese schools: meanings, readings, parts and sound families.</span></div></li>
+  <li data-areas="japanese words"><img class="icon" src="icons/jukugo.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Jukugo&amp;connectorUrl=https%3A%2F%2Fjukugo-5aao3hp7va-uc.a.run.app%2Fmcp">Jukugo</a><span>About 3,000 common Japanese words written with kanji: what each means, how it is read, and how each of its kanji is read in it.</span></div></li>
+  <li data-areas=""><img class="icon" src="icons/appercepticon.svg" alt="" width="64" height="64"><div><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Appercepticon&amp;connectorUrl=https%3A%2F%2Fappercepticon-5aao3hp7va-uc.a.run.app%2Fmcp">Appercepticon</a><span>Finds Apperceptive apps by subject: what each teaches, and the address to add it.</span></div></li>
 </ul>
+<p id="none" role="status" hidden>No app matches.</p>
 <p><small>None of these asks you to sign in. Claude marks them unverified because they are not in Anthropic's directory.</small></p>
 
 <h2>Notice of Preliminary Status</h2>
@@ -50,5 +61,45 @@ By clicking any link herein, you (the "User") acknowledge and agree that (a) all
 <p class="legal">
 All rights not expressly granted are expressly reserved. Void where prohibited. This Notice is itself preliminary and supersedes nothing, including itself.
 </p>
+<script>
+  const AREAS = {
+    'food-and-drink': 'Food and drink', geography: 'Geography', japanese: 'Japanese', english: 'English',
+    'writing-systems': 'Writing systems', words: 'Words', 'word-games': 'Word games',
+  };
+  const items = [...document.querySelectorAll('li[data-areas]')];
+  const search = document.getElementById('search');
+  const areas = document.getElementById('areas');
+  let chosen = '';
+
+  const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const textOf = new Map(items.map((li) => [li, fold([li.textContent, ...li.dataset.areas.split(' ').map((a) => AREAS[a] ?? '')].join(' '))]));
+
+  function show() {
+    const words = fold(search.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of items) {
+      const fits = (chosen === '' || li.dataset.areas.split(' ').includes(chosen)) && words.every((w) => textOf.get(li).includes(w));
+      li.hidden = !fits;
+      if (fits) shown++;
+    }
+    document.getElementById('none').hidden = shown > 0;
+  }
+
+  for (const [area, label] of [['', 'All'], ...Object.entries(AREAS)]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.setAttribute('aria-pressed', String(area === chosen));
+    button.addEventListener('click', () => {
+      chosen = area;
+      for (const other of areas.children) other.setAttribute('aria-pressed', String(other === button));
+      show();
+    });
+    areas.append(button);
+  }
+  search.addEventListener('input', show);
+  document.getElementById('find').hidden = false;
+  show();
+</script>
 </body>
 </html>
